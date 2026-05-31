@@ -12,6 +12,15 @@ dist
 dist-ssr
 *.local
 
+# build caches / tooling
+.vite
+.turbo
+coverage
+
+# expo / react native (apps/mobile, added in phase 2)
+.expo
+web-build
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json

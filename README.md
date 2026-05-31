@@ -1,16 +1,36 @@
-# React + Vite
+# Timebox
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+타임박싱 일일 플래너. **모노레포** 구조 — 웹(PC)과 모바일(iOS/Android 네이티브)을 분리 관리하고, 플랫폼 무관 로직만 공유한다.
 
-Currently, two official plugins are available:
+```
+timebox/
+├─ apps/web/         # React + Vite (PC 웹). Vercel 배포.
+├─ apps/mobile/      # Expo React Native (iOS+Android). ※ Phase 2에서 추가
+└─ packages/shared/  # Supabase·인증·타임박스 데이터 연산·테마 팔레트 (웹/모바일 공유)
+```
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## 개발
 
-## React Compiler
+npm workspaces. node는 mise로 관리(이 머신).
 
-The React Compiler is not enabled on this template. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+```bash
+npm install          # 루트에서 1회 (모든 워크스페이스 설치)
+npm run dev          # 웹 dev 서버 (= apps/web)
+npm run build        # 웹 프로덕션 빌드
+```
 
-## Expanding the ESLint configuration
+개별 워크스페이스 직접 실행:
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+```bash
+npm run dev --workspace @timebox/web
+```
+
+## 배포 메모
+
+- 웹: Vercel. **Root Directory를 `apps/web`로** 설정해야 함 (모노레포 전환 후 변경 필요).
+- 환경변수: `apps/web/.env.local` 에 `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY`.
+
+## 브랜치
+
+- `main` — 웹 (모노레포 전환 진행 중: `feat/monorepo`)
+- `feat/android-capacitor` — 이전 Capacitor 시도 (참고용 보존, RN으로 대체 예정)
